@@ -1,6 +1,6 @@
 import type { SkillGroup, Track } from './types'
 
-// Only what a project or the internship actually used.
+// Only what a project actually used.
 
 export const skills: Record<Track, SkillGroup[]> = {
   software: [

@@ -1,37 +1,18 @@
 import { ArrowUpRight } from 'lucide-react'
 import { certifications } from '../../data/certifications'
 import { education } from '../../data/education'
-import { experience } from '../../data/experience'
-import { formatMonth, withBase } from '../../lib/utils'
+import { withBase } from '../../lib/utils'
 import { textLink } from '../ui/primitives'
 import { Section } from '../ui/Section'
 
 const label = 'text-[13px] font-medium text-fg-subtle'
 
-/** Internship, degree and certificates, side by side. */
+/** Degree and certificates, side by side. */
 export function Background() {
-  const job = experience[0]
   const school = education[0]
   return (
-    <Section id="background" eyebrow="Background" title="Experience, education and certificates.">
-      <div className="grid grid-cols-1 gap-12 lg:grid-cols-[1.3fr_1fr_1fr] lg:gap-10">
-        <div>
-          <p className={label}>Experience</p>
-          <h3 className="mt-3 text-lg font-semibold tracking-tight text-fg">{job.role}</h3>
-          <p className="mt-1 text-[15px] text-fg-muted">{job.company}</p>
-          <p className="mt-1 text-sm text-fg-subtle">
-            {formatMonth(job.start)} – {formatMonth(job.end)} · {job.location}
-          </p>
-          <ul className="mt-4 space-y-2.5">
-            {job.highlights.map((h) => (
-              <li key={h} className="flex gap-3 text-[15px] leading-relaxed text-fg-muted">
-                <span className="mt-2.5 size-1 shrink-0 rounded-full bg-fg-subtle" aria-hidden="true" />
-                {h}
-              </li>
-            ))}
-          </ul>
-        </div>
-
+    <Section id="background" eyebrow="Background" title="Education and certificates.">
+      <div className="grid grid-cols-1 gap-12 lg:grid-cols-2 lg:gap-10">
         <div>
           <p className={label}>Education</p>
           <h3 className="mt-3 text-lg font-semibold tracking-tight text-fg">
