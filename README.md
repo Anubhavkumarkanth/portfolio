@@ -52,7 +52,7 @@ All content lives in `src/data/`, separate from the UI.
 | Hero, About, section intros, resume and SEO, per view   | `src/data/profile.ts` → `personas`           |
 | Projects of both views (hook, numbers, tool choices…)   | `src/data/projects.ts`                       |
 | Skills, per view                                        | `src/data/skills.ts`                         |
-| Internship, degree, certificates                        | `src/data/experience.ts`, `education.ts`, `certifications.ts` |
+| Degree, certificates                                    | `src/data/education.ts`, `certifications.ts` |
 | Navigation links                                        | `src/config/site.ts`                         |
 | Colours (light and dark) and fonts                      | `src/index.css`                              |
 | Site URL, contact form endpoint, base path              | `.env` (copy from `.env.example`)            |

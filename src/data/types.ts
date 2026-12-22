@@ -121,17 +121,6 @@ export interface SkillGroup {
   items: string[]
 }
 
-export interface Experience {
-  company: string
-  role: string
-  /** YYYY-MM */
-  start: string
-  /** YYYY-MM, or "present" */
-  end: string
-  location: string
-  highlights: string[]
-}
-
 export interface Education {
   degree: string
   field: string

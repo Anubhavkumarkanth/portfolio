@@ -161,7 +161,7 @@ const dataProjects: Project[] = [
     results: [
       { value: '₹9.75L', label: 'cost of a one-year pause on ₹10,000 a month at 12%' },
       { value: '1,000', label: 'random market paths behind every range' },
-      { value: '1.80 → 0.47 ms', label: 'history lookup after adding an index' },
+      { value: '0.80 → 0.06 ms', label: 'one user’s history lookup after adding an index' },
     ],
     choices: [
       {
@@ -206,7 +206,7 @@ const dataProjects: Project[] = [
     findings: [
       'A one-year pause in year 3 costs about eight times the money skipped, because those months miss 17 more years of compounding.',
       'Halving the amount for a year hurts less than pausing, but the gap still grows all the way to the end.',
-      'An index on (user, date) made the history lookup about four times faster: 1.80 ms to 0.47 ms on 20,000 rows.',
+      'An index on (user, date) made one user’s history lookup about 13 times faster: 0.80 ms to 0.06 ms on 20,000 test rows. The whole endpoint gains less, 3.84 ms to 2.83 ms.',
     ],
     limits: [
       'Returns are modelled as normally distributed with steady volatility, so rare crashes are under-represented.',
