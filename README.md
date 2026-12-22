@@ -6,7 +6,7 @@ views, picked with the role switch in the hero and the navigation:
 - **Software Engineer (the default).** Told from the engineering side.
 - **Data Analyst.** Told from the analysis side.
 
-Both views show the same three live projects: Hybrid Intent Router, SIP Friction Analyzer and UPI Pulse.
+Both views show the same three live projects: SIP Friction Analyzer, UPI Pulse and Hybrid Intent Router.
 
 Each project has a one-line hook, three headline numbers, why each tool was chosen and a real screenshot;
 the full case study opens in place. The hero, About, skills, resume, contact line and footer change with
@@ -50,7 +50,7 @@ All content lives in `src/data/`, separate from the UI.
 | Hero, About, section intros, resume and SEO, per view   | `src/data/profile.ts` → `personas`           |
 | Projects of both views (hook, numbers, tool choices…)   | `src/data/projects.ts`                       |
 | Skills, per view                                        | `src/data/skills.ts`                         |
-| Internship, degree, certificates                        | `src/data/experience.ts`, `education.ts`, `certifications.ts` |
+| Degree, certificates                                    | `src/data/education.ts`, `certifications.ts` |
 | Navigation links                                        | `src/config/site.ts`                         |
 | Colours (light and dark) and fonts                      | `src/index.css`                              |
 | Site URL, contact form endpoint, base path              | `.env` (copy from `.env.example`)            |

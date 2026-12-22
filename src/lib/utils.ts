@@ -8,15 +8,6 @@ export function withBase(path: string) {
   return `${import.meta.env.BASE_URL}${path.replace(/^\/+/, '')}`
 }
 
-const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
-
-/** "2026-02" → "Feb 2026" */
-export function formatMonth(value: string) {
-  if (value === 'present') return 'Present'
-  const [year, month] = value.split('-').map(Number)
-  return `${MONTHS[month - 1]} ${year}`
-}
-
 /** Indian-style compact rupees: ₹9.87L, ₹1.2Cr, ₹45K. */
 export function formatINRCompact(value: number) {
   const abs = Math.abs(value)

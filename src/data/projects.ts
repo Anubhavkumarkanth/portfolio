@@ -88,7 +88,7 @@ const dataProjects: Project[] = [
     results: [
       { value: '₹9.75L', label: 'cost of a one-year pause on ₹10,000 a month at 12%' },
       { value: '1,000', label: 'random market paths behind every range' },
-      { value: '1.80 → 0.47 ms', label: 'history lookup after adding an index' },
+      { value: '0.80 → 0.06 ms', label: 'one user’s history lookup after adding an index' },
     ],
     choices: [
       {
@@ -133,7 +133,7 @@ const dataProjects: Project[] = [
     findings: [
       'A one-year pause in year 3 costs about eight times the money skipped, because those months miss 17 more years of compounding.',
       'Halving the amount for a year hurts less than pausing, but the gap still grows all the way to the end.',
-      'An index on (user, date) made the history lookup about four times faster: 1.80 ms to 0.47 ms on 20,000 rows.',
+      'An index on (user, date) made one user’s history lookup about 13 times faster: 0.80 ms to 0.06 ms on 20,000 test rows. The whole endpoint gains less, 3.84 ms to 2.83 ms.',
     ],
     limits: [
       'Returns are modelled as normally distributed with steady volatility, so rare crashes are under-represented.',
@@ -154,7 +154,7 @@ const sipSoftware: Project = {
   summary:
     'A SIP is a fixed amount invested every month, and this app shows what skipping or pausing payments costs by the end of the plan. I built the backend in Python: it checks each request, runs the calculation once, on the server, and saves the run with its events in one database transaction (all of it saves, or none of it).',
   results: [
-    { value: '55', label: 'backend tests, 34 of them against a real PostgreSQL database' },
+    { value: '58', label: 'backend tests, 37 of them against a real PostgreSQL database' },
     { value: '0.80 → 0.06 ms', label: 'one user’s history lookup after adding an index' },
     { value: '1 transaction', label: 'per run: the result and its events save together or not at all' },
   ],
@@ -190,7 +190,7 @@ const sipSoftware: Project = {
   ],
   findingsTitle: 'How it turned out',
   findings: [
-    '55 backend tests pass: 21 check the engine against the textbook annuity formula, and 34 run the API against a real PostgreSQL database.',
+    '58 backend tests pass: 21 check the engine against the textbook annuity formula, and 37 run the API against a real PostgreSQL database.',
     'The tests cover the awkward cases: expired and forged sign-in tokens, one user trying to read another’s runs, the one-transaction save and the cascading delete.',
     'An index on (user, date) made one user’s history lookup about 13 times faster, 0.80 ms to 0.06 ms on 20,000 rows. The whole endpoint gains less (3.84 ms to 2.83 ms), and the write-up says so.',
     'Checked the maths by hand: skipping month 2 of a ₹5,000 plan at 12% leaves ₹5,578 less after a year, matching the app.',
@@ -261,11 +261,11 @@ const upiSoftware: Project = {
 const hybridIntentRouter: Project = {
   slug: 'hybrid-intent-router',
   name: 'Hybrid Intent Router',
-  hook: 'Same accuracy as sending everything to an LLM, with 88.9% fewer LLM calls.',
+  hook: 'Same overall accuracy as sending everything to an LLM, with 88.9% fewer LLM calls.',
   summary:
     'A voice bot first has to work out what the customer wants, and paying a large language model (LLM) to read every message is slow and costly. I fine-tuned a small model that answers when it is sure and sends only the unsure messages to Google’s Gemini, in English, Hindi and Kannada.',
   results: [
-    { value: '84.2% vs 84.1%', label: 'router accuracy against sending everything to the LLM' },
+    { value: '84.2% vs 84.1%', label: 'accuracy across three languages, against sending everything to the LLM' },
     { value: '88.9%', label: 'fewer LLM calls, so 88.9% lower LLM cost' },
     { value: '41.2 req/s', label: 'under load through NGINX, with 0 failures out of 4,908' },
   ],
@@ -314,9 +314,9 @@ const hybridIntentRouter: Project = {
   ],
   findingsTitle: 'How it turned out',
   findings: [
-    'Across the three languages the router scored 84.2%, against 84.1% for the LLM alone, while sending only 11.1% of messages to the LLM.',
+    'Across the three languages the router scored 84.2%, against 84.1% for the LLM alone, while sending only 11.1% of messages to the LLM. That is the average: it wins in English (90.6% against 86.2%) and loses about 2 points in Hindi (82.0% against 84.2%) and Kannada (80.0% against 81.8%).',
     'LLM cost per 1,000 messages fell from $0.30 to $0.03, and typical time per message from 1,344 ms to 186 ms.',
-    'Trained on English only, the small model still scored 77.9% on Hindi and 70.7% on Kannada. In English the router beat both models, at 90.6%.',
+    'Trained on English only, the small model still scored 77.9% on Hindi and 70.7% on Kannada.',
     'The smaller deployed model gives the same answer as the original on 98 to 100% of test sentences.',
   ],
   limits: [
@@ -327,6 +327,6 @@ const hybridIntentRouter: Project = {
 }
 
 export const projectsByTrack: Record<Track, Project[]> = {
-  software: [hybridIntentRouter, sipSoftware, upiSoftware],
+  software: [sipSoftware, upiSoftware, hybridIntentRouter],
   data: [...dataProjects, hybridIntentRouter],
 }
