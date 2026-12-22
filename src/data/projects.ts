@@ -3,7 +3,7 @@ import type { Project, Track } from './types'
 // Data projects, most relevant first. Every number comes from the project's
 // own README or resume line, so it can be checked against the repository.
 // The software view retells two of them from the engineering side, further down.
-// Each view lists the projects on its matching resume.
+// Both views show the same three projects.
 
 const dataProjects: Project[] = [
   {
@@ -77,79 +77,6 @@ const dataProjects: Project[] = [
       'The data is monthly totals per bank, so it shows that payments failed, not why.',
       'The 1% line comes from press reports of RBI’s request. It is not a published rule.',
       'The AI can misread a question, which is why the SQL it wrote is always shown next to the answer.',
-    ],
-  },
-  {
-    slug: 'retail-cancellation-leakage',
-    name: 'Retail Cancellation Leakage',
-    hook: 'Half of this shop’s “lost” sales were never really lost.',
-    summary:
-      'I analysed 1.07 million real sales rows from a UK online gift shop. The headline said 3.65% of sales were cancelled, but half of that was orders undone within 24 hours, so the cancellations the shop can actually act on come to 1.88%.',
-    results: [
-      { value: '3.65% → 1.88%', label: 'real cancellation rate, once quick reversals are set apart' },
-      { value: '49.5%', label: 'of cancelled value was undone within 24 hours' },
-      { value: '2 orders', label: 'explained the two worst months' },
-    ],
-    choices: [
-      {
-        pick: 'MySQL 8',
-        over: 'SQLite',
-        because:
-          'it runs as a real database server, like the ones analysts query at work, and one Docker command sets it up, so anyone can still rerun the analysis.',
-      },
-      {
-        pick: 'A customer-level bootstrap',
-        over: 'the textbook confidence-interval formula',
-        because:
-          'it re-runs the numbers 2,000 times on reshuffled samples of whole customers. One customer’s orders aren’t independent of each other, and the textbook formula assumes they are.',
-      },
-      {
-        pick: 'Power BI plus a web dashboard',
-        over: 'Power BI alone',
-        because:
-          'Power BI is what most teams already use, so the report is there, built on a star schema (one sales table linked to product, customer and date tables). The web version opens in any browser.',
-      },
-    ],
-    tools: ['SQL', 'MySQL', 'Python', 'pandas', 'Power BI', 'DAX', 'Excel', 'Plotly'],
-    shots: [
-      {
-        src: 'projects/retail-dashboard.webp',
-        alt: 'Dashboard with four headline figures and four charts: monthly cancellation rate with and without reversals, where cancelled value comes from, top 10 products and rate by country with confidence ranges',
-        caption: 'The live dashboard. The grey line is the headline rate; the blue line is the rate without quick reversals.',
-        width: 1180,
-        height: 1094,
-      },
-      {
-        src: 'projects/retail-powerbi.webp',
-        alt: 'Power BI overview cards: £19,699,785 gross sales, £719,656 cancelled, 3.65% headline rate, 49.5% reversal share and 1.88% adjusted rate',
-        caption: 'The Power BI report’s overview. With no filters it matches the Python pipeline to the pound.',
-        width: 1600,
-        height: 278,
-      },
-    ],
-    links: {
-      github: 'https://github.com/Anubhavkumarkanth/retail-cancellation-leakage',
-      demo: 'https://anubhavkumarkanth.github.io/retail-cancellation-leakage/',
-    },
-    question:
-      'How much money does this shop lose to cancelled orders, where does it come from, and how much of it can the business actually do something about?',
-    steps: [
-      'Checked the original file against a fixed fingerprint (SHA-256), so every run starts from exactly the same data.',
-      'Cleaned it in SQL with written rules: 22,523 duplicates, 6,029 zero-price rows and 5,901 non-product rows like postage, each removed for a stated reason.',
-      'Defined a quick reversal: the same customer cancels the same product and quantity within 24 hours. Tests check the edges: 23 h 59 min counts, 24 h 1 min doesn’t.',
-      'Broke the results down by month, product, country and customer using CTEs (named steps inside one query) and window functions (rankings and running totals).',
-      'Published a dashboard, an Excel summary and a four-page Power BI report, behind 22 automated tests.',
-    ],
-    findings: [
-      '49.5% of cancelled value was quick reversals. Set apart, the cancellation rate falls from 3.65% to 1.88%.',
-      'Two single orders of 80,995 and 74,215 units, each cancelled within 16 minutes, caused the two biggest monthly spikes and 34% of all cancelled value.',
-      'The top 5% of products hold 53% of the remaining cancelled value, so a short list is the place to start.',
-      'Spain’s alarming 12% rate comes from one customer. Without them it is 0.8%, so no country-wide action is needed.',
-    ],
-    limits: [
-      'The data has no cancellation reasons and no link to the original order, so the 24-hour rule is a careful rule of thumb.',
-      '22% of sale lines have no customer ID, so customer-level figures cover identified customers only.',
-      'Cancelled value is the invoice price, not lost profit.',
     ],
   },
   {
@@ -330,7 +257,7 @@ const upiSoftware: Project = {
   ],
 }
 
-// Software only: it is on the Software Engineer resume, not the Data Analyst one.
+// Told the same way in both views.
 const hybridIntentRouter: Project = {
   slug: 'hybrid-intent-router',
   name: 'Hybrid Intent Router',
@@ -401,5 +328,5 @@ const hybridIntentRouter: Project = {
 
 export const projectsByTrack: Record<Track, Project[]> = {
   software: [hybridIntentRouter, sipSoftware, upiSoftware],
-  data: dataProjects,
+  data: [...dataProjects, hybridIntentRouter],
 }

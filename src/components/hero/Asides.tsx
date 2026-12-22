@@ -1,7 +1,7 @@
 import { Card } from '../ui/primitives'
 
-// Small hero visual drawn from real project numbers (UPI Pulse README and the
-// retail findings). Plain HTML bars, so it reads in both themes.
+// Small hero visual drawn from real project numbers (the project
+// READMEs). Plain HTML bars, so it reads in both themes.
 
 const upiByYear = [
   { year: '2022', rate: 1.45 },
@@ -55,14 +55,14 @@ export function DataAside() {
 
       <figure className="mt-8 border-t border-line pt-6">
         <figcaption className="text-[15px] leading-snug text-fg">
-          A shop’s cancellation rate was half what its headline said.
+          More of the top 50 banks now keep bank-side failures under 1%.
         </figcaption>
         <Bars
-          max={4}
-          cols="grid-cols-[4.5rem_1fr_3rem]"
+          max={50}
+          cols="grid-cols-[4.5rem_1fr_3.5rem]"
           rows={[
-            { label: 'Headline', value: 3.65, text: '3.65%' },
-            { label: 'Real', value: 1.88, text: '1.88%', strong: true },
+            { label: 'Jan 2022', value: 24, text: '24 of 50' },
+            { label: 'Sep 2026', value: 45, text: '45 of 50', strong: true },
           ]}
         />
       </figure>

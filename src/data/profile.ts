@@ -93,7 +93,7 @@ export const profile: Profile = {
       short: 'Data Analyst',
       headline: 'I turn messy public data into answers people can check.',
       intro:
-        'I clean data in SQL and Python, test it before I trust it, and share what I find in Power BI, Excel and live dashboards anyone can open.',
+        'I clean data in SQL and Python, test it before I trust it, and share what I find on live pages anyone can open.',
       // Older resume file names redirect to this one in vercel.json.
       resume: {
         label: 'Data Analyst resume',
@@ -101,7 +101,7 @@ export const profile: Profile = {
         fileName: 'Anubhav_Kumar_Data_Analyst_Resume.pdf',
       },
       stats: [
-        { value: '1.07M', label: 'sales rows cleaned and analysed' },
+        { value: '57', label: 'months of NPCI payment data in one clean table' },
         { value: '50', label: 'banks tracked, month by month' },
         { value: '3', label: 'projects you can open live' },
       ],
@@ -113,14 +113,14 @@ export const profile: Profile = {
       work: {
         title: 'Three projects, each starting with a real question.',
         description:
-          'Every one uses public data, is tested before anything is published, and is live for you to open. The most relevant to a data analyst role come first.',
+          'Every one is tested before anything is published, and is live for you to open. The most relevant to a data analyst role come first.',
       },
       contact: 'I’m looking for an entry-level data analyst role in Bengaluru. Write to me, call, or message me on LinkedIn.',
       tagline: 'Data Analyst · SQL, Python, Power BI',
       seo: {
         title: 'Anubhav Kumar · Data Analyst',
         description:
-          'Anubhav Kumar, entry-level data analyst in Bengaluru (B.E. ECE, NMIT, 2026). SQL, Python (pandas) and Power BI, with live projects on UPI payment failures at India’s top 50 banks and cancellations in 1.07 million retail sales rows.',
+          'Anubhav Kumar, entry-level data analyst in Bengaluru (B.E. ECE, NMIT, 2026). SQL, Python (pandas) and Power BI, with live projects on UPI payment failures at India’s top 50 banks, the cost of missed investments and AI routing for voice bots.',
         keywords: [
           'Anubhav Kumar',
           'data analyst',

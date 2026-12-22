@@ -19,7 +19,7 @@ import { useJumpToHash } from './hooks/useJumpToHash'
 
 /**
  * Which view to open on: `?role=data` picks Data Analyst, anything else Software.
- * An old link to a project only the data view has (`#retail-cancellation-leakage`) opens the data view too.
+ * A link to a project only the data view has opens the data view too.
  */
 function trackFromUrl(): Track {
   const params = new URLSearchParams(window.location.search)
@@ -68,7 +68,7 @@ export default function App() {
         <Toolbox
           groups={skills[track]}
           extras={tooling[track]}
-          description="Grouped by the job each one does. Everything listed here is used in at least one of the projects above."
+          description="Grouped by the job each one does. Everything listed here is something I have used in a project."
         />
         <Background />
         <Contact resume={persona.resume} description={persona.contact} />
