@@ -107,7 +107,7 @@ export function SoftwareAside() {
 
       <figure className="mt-5">
         <figcaption className="text-[15px] leading-snug text-fg">
-          My AI router sends 88.9% fewer messages to the LLM, at the same accuracy.
+          My AI router sends 88.9% fewer messages to the LLM, at the same overall accuracy.
         </figcaption>
         <Bars
           max={100}

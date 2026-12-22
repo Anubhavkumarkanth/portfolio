@@ -44,13 +44,13 @@ export const profile: Profile = {
       },
       stats: [
         { value: '3', label: 'projects live for you to open' },
-        { value: '88.9%', label: 'fewer LLM calls from my AI router, at the same accuracy' },
-        { value: '55', label: 'backend tests on one service, 34 against a real database' },
+        { value: '88.9%', label: 'fewer LLM calls from my AI router, at the same overall accuracy' },
+        { value: '58', label: 'backend tests on one service, 37 against a real database' },
       ],
       about: [
         'I graduated in 2026 with a B.E. in Electronics and Communication from NMIT, Bangalore. I write backend software in Python: the part of an app that takes a request, applies the rules and stores the result.',
-        'Lately I build with AI too. In my newest project, a small model I fine-tuned in PyTorch answers most voice-bot messages by itself and passes only the unsure ones to an LLM, which keeps the accuracy and cuts the paid LLM calls by 88.9%.',
-        'I like code that can show it works. Every project here has automated tests, and on two of them GitHub runs those tests on every change. On one, 34 tests run against a real PostgreSQL database instead of a stand-in.',
+        'Lately I build with AI too. In my newest project, a small model I fine-tuned in PyTorch answers most voice-bot messages by itself and passes only the unsure ones to an LLM, which keeps the overall accuracy and cuts the paid LLM calls by 88.9%.',
+        'I like code that can show it works. Every project here has automated tests, and on two of them GitHub runs those tests on every change. On one, 37 tests run against a real PostgreSQL database instead of a stand-in.',
       ],
       work: {
         title: 'Three projects, all live and all tested.',
