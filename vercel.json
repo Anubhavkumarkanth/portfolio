@@ -1,7 +1,7 @@
 {
   "redirects": [
-    { "source": "/data", "destination": "/?role=data", "permanent": false },
-    { "source": "/software", "destination": "/", "permanent": false },
+    { "source": "/data", "destination": "/", "permanent": false },
+    { "source": "/software", "destination": "/?role=software", "permanent": false },
     {
       "source": "/resume/Anubhav-Kumar-QA-Resume.pdf",
       "destination": "/resume/Anubhav-Kumar-Data-Analyst-Resume.pdf",

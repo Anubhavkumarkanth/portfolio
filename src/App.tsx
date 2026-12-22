@@ -18,19 +18,19 @@ import type { Track } from './data/types'
 import { useJumpToHash } from './hooks/useJumpToHash'
 
 /**
- * Which view to open on: `?role=data` picks Data Analyst, anything else Software.
- * An old link to a project only the data view has (`#retail-cancellation-leakage`) opens the data view too.
+ * Which view to open on: `?role=software` picks the Python and voice AI view, anything else Data Analyst.
+ * A link to a project only the software view has (`#hybrid-intent-router`) opens the software view too.
  */
 function trackFromUrl(): Track {
   const params = new URLSearchParams(window.location.search)
   const role = params.get('role')
-  if (role) return role.toLowerCase().startsWith('data') ? 'data' : 'software'
+  if (role) return role.toLowerCase().startsWith('software') ? 'software' : 'data'
   const target = decodeURIComponent(window.location.hash.slice(1)) || params.get('project')
   const has = (track: Track) => projectsByTrack[track].some((p) => p.slug === target)
-  return has('data') && !has('software') ? 'data' : 'software'
+  return has('software') && !has('data') ? 'software' : 'data'
 }
 
-/** The whole portfolio, in one of two views: Software Engineer (the default) or Data Analyst. */
+/** The whole portfolio, in one of two views: Data Analyst (the default) or Python and voice AI. */
 export default function App() {
   const [track, setTrack] = useState(trackFromUrl)
   useJumpToHash()
@@ -45,7 +45,7 @@ export default function App() {
     setTrack(next)
     // Keep the choice in the address, so a link can open straight on either view.
     const url = new URL(window.location.href)
-    if (next === 'software') url.searchParams.delete('role')
+    if (next === 'data') url.searchParams.delete('role')
     else url.searchParams.set('role', next)
     url.searchParams.delete('project')
     url.hash = ''

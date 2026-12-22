@@ -1,12 +1,12 @@
 # Anubhav Kumar — Portfolio
 
-Personal portfolio for Anubhav Kumar, a Python software engineer and data analyst. One page with two
+Personal portfolio for Anubhav Kumar, an entry-level data analyst who also builds in Python. One page with two
 views, picked with the role switch in the hero and the navigation:
 
-- **Software Engineer (the default).** Two live services (SIP Friction Analyzer and UPI Pulse), told from
-  the engineering side.
-- **Data Analyst.** Three projects (UPI Pulse, retail cancellations and the SIP simulator), told from the
-  analysis side.
+- **Data Analyst (the default).** Three projects (UPI Pulse, retail cancellations and the SIP simulator),
+  told from the analysis side.
+- **Python and Voice AI.** Three live services (Hybrid Intent Router, SIP Friction Analyzer and UPI Pulse),
+  told from the engineering side.
 
 Each view lists the projects on its matching resume.
 
@@ -14,7 +14,7 @@ Each project has a one-line hook, three headline numbers, why each tool was chos
 the full case study opens in place. The hero, About, skills, resume, contact line and footer change with
 the view.
 
-**Links.** `/` opens the software view and `/?role=data` (or the short `/data`) opens the data view, so
+**Links.** `/` opens the data view and `/?role=software` (or the short `/software`) opens the Python and voice AI view, so
 each resume can link straight to its own view.
 
 Calm, light editorial design with an automatic dark mode.

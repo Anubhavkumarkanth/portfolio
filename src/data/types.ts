@@ -14,7 +14,7 @@ export interface ResumeLink {
   label: string
 }
 
-/** The two ways the page can be read. Software is the default. */
+/** The two ways the page can be read. Data is the default. */
 export type Track = 'software' | 'data'
 
 /** Everything that changes with the role: hero copy, About, section intros, resume and SEO. */

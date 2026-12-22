@@ -4,8 +4,8 @@ import type { Profile } from './types.ts'
 // fill the SEO tags in index.html, so keep it free of browser-only
 // code and icon imports.
 //
-// The page has two views, picked with the role switch: `software` (the
-// default) and `data`. Everything that differs between them lives in
+// The page has two views, picked with the role switch: `data` (the
+// default) and `software` (Python and voice AI). Everything that differs between them lives in
 // `personas`.
 //
 // House style: plain English first, about a third technical, and every
@@ -33,7 +33,7 @@ export const profile: Profile = {
   personas: {
     software: {
       role: 'Software Engineer (Python)',
-      short: 'Software Engineer',
+      short: 'Python and Voice AI',
       headline: 'I build Python backends and AI features, and the tests that keep them honest.',
       intro:
         'I write REST APIs (the endpoints other software calls) with FastAPI and Flask, store the data in PostgreSQL, fine-tune small AI models in PyTorch, and ship every project with automated tests that run on each change.',
@@ -58,13 +58,12 @@ export const profile: Profile = {
         description:
           'All three are running right now for you to open, and each has automated tests that run on each change. The newest, an AI router, comes first.',
       },
-      contact: 'I’m looking for an entry-level Python software engineer role. Write to me, call, or message me on LinkedIn.',
+      contact: 'I’m looking for an entry-level Python or voice AI role. Write to me, call, or message me on LinkedIn.',
       tagline: 'Software Engineer (Python) · FastAPI, PyTorch, PostgreSQL, pytest',
-      // This is the view the page opens on, so its SEO text covers both roles.
       seo: {
-        title: 'Anubhav Kumar · Software Engineer (Python) and Data Analyst',
+        title: 'Anubhav Kumar · Software Engineer (Python)',
         description:
-          'Anubhav Kumar, entry-level Python software engineer and data analyst in Bengaluru (B.E. ECE, NMIT, 2026). FastAPI, PyTorch, PostgreSQL, SQL and pandas, with live projects: an AI router that cuts LLM calls by 88.9%, an investment simulator and a UPI payment-failure tracker for India’s top 50 banks.',
+          'Anubhav Kumar, entry-level Python software engineer in Bengaluru (B.E. ECE, NMIT, 2026). FastAPI, PyTorch, PostgreSQL, SQL and pandas, with live projects: an AI router that cuts LLM calls by 88.9%, an investment simulator and a UPI payment-failure tracker for India’s top 50 banks.',
         keywords: [
           'Anubhav Kumar',
           'software engineer',

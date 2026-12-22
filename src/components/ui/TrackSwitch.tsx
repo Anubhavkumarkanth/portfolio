@@ -2,9 +2,9 @@ import { profile } from '../../data/profile'
 import type { Track } from '../../data/types'
 import { cn } from '../../lib/utils'
 
-const tracks: Track[] = ['software', 'data']
+const tracks: Track[] = ['data', 'software']
 
-/** Two-way switch between the Software Engineer and Data Analyst views of the page. */
+/** Two-way switch between the Data Analyst and Python and voice AI views of the page. */
 export function TrackSwitch({ track, onChange, className }: { track: Track; onChange: (track: Track) => void; className?: string }) {
   return (
     <div
